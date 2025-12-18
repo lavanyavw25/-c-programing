@@ -1,0 +1,51 @@
+#include <stdio.h>
+#include <math.h>
+void main()
+{
+while(1)
+{
+int choice;
+printf("enter 11 for method1, 2 for method2 and 0 for
+exit:");
+scanf("%d",&choice);
+if(choice==1)
+{
+float refractive_index;
+float angle;
+float numerical_aperture;
+printf("Enter the refractive index of the medium:
+");
+scanf("%f", &refractive_index);
+printf("Enter the angle (in degrees): ");
+scanf("%f", &angle);
+angle = angle * M_PI / 180;
+numerical_aperture = refractive_index * sin(angle);
+printf("Numerical Aperture: %f\n",
+numerical_aperture);
+}
+else if (choice==2)
+{
+float refractive_index_n1;
+float refractive_index_n2;
+float numerical_aperture;
+
+printf("Enter the refractive index n1: “)
+scanf("%f", &refractive_index_n1);
+printf("Enter the refractive index n2: ");
+scanf("%f", &refractive_index_n2);
+numerical_aperture = sqrt(pow(refractive_index_n2,
+2) - pow(refractive_index_n1, 2));
+printf("Numerical Aperture: %f\n",
+numerical_aperture);
+}
+else if (choice == 0)
+{
+printf("Exiting the program.\n");
+break;
+}
+else
+{
+printf("Invalid choice");
+}
+}
+}
